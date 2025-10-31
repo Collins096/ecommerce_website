@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sign up - Elite Gamers Shop</title>
+  <style>
+    body{ background:#0d1117;color:#fff;font-family:'Segoe UI',sans-serif; }
+    .box{ width:420px;margin:60px auto;background:#111;padding:22px;border-radius:8px; }
+    input{ width:100%; padding:10px;margin:8px 0;border-radius:6px;border:none; }
+    button{ background:#00d8ff;color:#06121a;padding:10px 14px;border-radius:6px;border:none;font-weight:700; cursor:pointer; }
+    .hint{ color:#9aa6b2; font-size:0.9rem; }
+    .error{ color:red; font-size:0.85rem; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 style="color:#00d8ff;margin:0 0 12px;">Create an account</h2>
+
+    <form method="post" action="{% url 'signup' %}">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <label>Username</label>
+      {{ form.username }}
+      {% if form.username.errors %}
+        <div class="error">{{ form.username.errors }}</div>
+      {% endif %}
+
+      <label>Email</label>
+      {{ form.email }}
+      {% if form.email.errors %}
+        <div class="error">{{ form.email.errors }}</div>
+      {% endif %}
+
+      <label>Password</label>
+      {{ form.password1 }}
+      {% if form.password1.errors %}
+        <div class="error">{{ form.password1.errors }}</div>
+      {% endif %}
+
+      <label>Confirm Password</label>
+      {{ form.password2 }}
+      {% if form.password2.errors %}
+        <div class="error">{{ form.password2.errors }}</div>
+      {% endif %}
+
+      <div style="margin-top:12px;">
+        <button type="submit">Sign up</button>
+      </div>
+    </form>
+
+    <p class="hint">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+  </div>
+</body>
+</html>

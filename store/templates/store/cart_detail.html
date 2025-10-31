@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart - Elite Gamers Shop</title>
+</head>
+<body>
+    <h1>Your Shopping Cart</h1>
+
+    {% if cart %}
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Remove</th>
+            </tr>
+
+            {% for item in cart %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>Ksh {{ item.price }}</td>
+                    <td>Ksh {{ item.total_price }}</td>
+                    <td><a href="{% url 'cart_remove' item.product.id %}">Remove</a></td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <p><strong>Total:</strong> Ksh {{ cart.get_total_price }}</p>
+        <a href="/">Continue Shopping</a>
+    {% else %}
+        <p>Your cart is empty.</p>
+        <a href="/">Go back to shop</a>
+    {% endif %}
+</body>
+</html>

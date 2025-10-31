@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ category.name }} - Elite Gamers Shop</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #111;
+            color: white;
+            padding: 15px 0;
+        }
+
+        .navbar {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .logo a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: #ddd;
+            margin-left: 25px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00bcd4;
+        }
+
+        /* Category Title */
+        .category-header {
+            text-align: center;
+            margin: 30px 0 10px;
+        }
+
+        .category-header h2 {
+            font-size: 26px;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            margin: 20px auto 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h2 {
+            font-size: 18px;
+            color: #333;
+            margin: 0 0 10px 0;
+        }
+
+        .product-info p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #2c7a7b;
+        }
+
+        footer {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #00bcd4;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <h1><a href="{% url 'home' %}">Elite Gamers Shop</a></h1>
+                <p>Find the best gaming accessories & gadgets</p>
+            </div>
+            <nav>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="#">Cart</a>
+                <a href="#">Checkout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Category Header -->
+    <div class="category-header">
+        <h2>{{ category.name }}</h2>
+        <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+    </div>
+
+    <!-- Products in this Category -->
+    <div class="container">
+        {% for product in products %}
+            <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200?text=No+Image" alt="No image">
+                {% endif %}
+                <div class="product-info">
+                    <h2><a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a></h2>
+                    <p>{{ product.description|truncatewords:15 }}</p>
+                    <p class="price">Ksh {{ product.price }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p style="text-align:center;">No products available in this category.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; {{ now|date:"Y" }} Elite Gamers Shop | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

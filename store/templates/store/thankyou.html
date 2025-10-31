@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Order Received - Elite Gamers Shop</title>
+  <style>
+    body {
+      background: #0d1117;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .wrap {
+      width: 90%;
+      margin: 60px auto;
+      text-align: center;
+    }
+    .card {
+      background: #111;
+      padding: 30px;
+      border-radius: 12px;
+      display: inline-block;
+      max-width: 600px;
+    }
+    .btn {
+      background: #00d8ff;
+      color: #06121a;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      margin: 5px;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background: #00a7c8;
+    }
+    .items {
+      text-align: left;
+      margin-top: 20px;
+    }
+    .items li {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Thank you, {{ order.full_name }}!</h1>
+      <p>Your order has been received. Total: <strong>Ksh {{ order.total }}</strong></p>
+      <p>A summary has been sent to: {{ order.email }}</p>
+
+      <div class="items">
+        <h3>Order Items</h3>
+        <ul>
+          {% for item in order.items.all %}
+            <li>{{ item.quantity }} × {{ item.product.name }} — Ksh {{ item.get_cost }}</li>
+          {% endfor %}
+
+        </ul>
+      </div>
+
+      <p style="margin-top:20px;">
+        <a href="{% url 'home' %}" class="btn">Continue Shopping</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'account' %}" class="btn">View Order History</a>
+        {% endif %}
+      </p>
+    </div>
+  </div>
+</body>
+</html>

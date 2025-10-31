@@ -1,0 +1,97 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  body {
+    background: #0d1117;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .account-container {
+    max-width: 900px;
+    margin: 50px auto;
+    background: #111;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0, 216, 255, 0.1);
+  }
+  h2, h3 {
+    color: #00d8ff;
+    text-align: center;
+  }
+  .logout {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 30px;
+    background: #dc3545;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+  .logout:hover {
+    background: #a71d2a;
+  }
+  .order-card {
+    background: #1a1f25;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #00d8ff;
+  }
+  .order-header {
+    font-weight: bold;
+    color: #00d8ff;
+  }
+  .order-items {
+    margin-top: 8px;
+    margin-left: 20px;
+    list-style: none;
+    padding: 0;
+  }
+  .order-items li {
+    margin: 5px 0;
+  }
+  .no-orders {
+    text-align: center;
+    margin-top: 20px;
+    color: #aaa;
+  }
+</style>
+
+<div class="account-container">
+  <h2>My Account</h2>
+  <p style="text-align:center;">Welcome, <strong>{{ user.username|title }}</strong></p>
+
+  <form method="post" action="{% url 'logout' %}" style="text-align:center; margin-bottom:30px;">
+    {% csrf_token %}
+    <button type="submit" class="logout">Logout</button>
+  </form>
+
+
+  <h3>🧾 Order History</h3>
+  {% if orders %}
+      {% for order in orders %}
+          <div class="order-card">
+              <div class="order-header">
+                  Order #{{ order.id }} — {{ order.created_at|date:"M d, Y H:i" }}
+              </div>
+              <p>
+                Total: <strong>Ksh {{ order.total }}</strong><br>
+                Status: <em>{{ order.status }}</em>
+              </p>
+              <ul class="order-items">
+                  {% for item in order.items.all %}
+                      <li>🎮 {{ item.quantity }} × {{ item.product.name }} — Ksh {{ item.price }}</li>
+                  {% endfor %}
+              </ul>
+          </div>
+      {% endfor %}
+  {% else %}
+      <p class="no-orders">You have no past orders yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
